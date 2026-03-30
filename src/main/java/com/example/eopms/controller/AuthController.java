@@ -5,6 +5,7 @@ import com.example.eopms.dto.request.UserRegistrationRequest;
 import com.example.eopms.dto.response.AuthResponse;
 import com.example.eopms.dto.response.UserResponse;
 import com.example.eopms.service.AuthService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -22,7 +23,7 @@ public class AuthController {
 
     @PostMapping("/register")
     public ResponseEntity<UserResponse> register(
-            @RequestBody UserRegistrationRequest request
+           @Valid @RequestBody UserRegistrationRequest request
     ) {
         return ResponseEntity
                 .status(HttpStatus.CREATED)
@@ -31,7 +32,7 @@ public class AuthController {
 
     @PostMapping("/login")
     public ResponseEntity<AuthResponse> login(
-            @RequestBody LoginRequest request
+           @Valid @RequestBody LoginRequest request
     ) {
         return ResponseEntity.ok(authService.login(request));
     }

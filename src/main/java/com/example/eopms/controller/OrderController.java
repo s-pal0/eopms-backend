@@ -4,6 +4,7 @@ import com.example.eopms.dto.request.OrderRequest;
 import com.example.eopms.dto.response.OrderResponse;
 import com.example.eopms.security.CustomUserDetails;
 import com.example.eopms.service.OrderService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -24,7 +25,7 @@ public class OrderController {
     @PostMapping("/create")
     public ResponseEntity<OrderResponse> create(
             @AuthenticationPrincipal CustomUserDetails userDetails,
-            @RequestBody OrderRequest request
+            @Valid @RequestBody OrderRequest request
     ) {
         System.out.println(" Create Order Email" + userDetails.getUsername());
         return ResponseEntity
