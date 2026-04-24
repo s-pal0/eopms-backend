@@ -1,8 +1,7 @@
 package com.example.eopms.service.impl;
 
-import com.example.eopms.constant.AppConstants;
+import com.example.eopms.common.aop.audit.AuditAction;
 import com.example.eopms.constant.MessageConstants;
-import com.example.eopms.domain.enums.UserRole;
 import com.example.eopms.dto.request.OrderRequest;
 import com.example.eopms.dto.response.OrderResponse;
 import com.example.eopms.domain.entity.Order;
@@ -16,11 +15,8 @@ import com.example.eopms.security.CustomUserDetails;
 import com.example.eopms.service.OrderService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.aspectj.weaver.ast.Or;
-import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -35,6 +31,7 @@ public class OrderServiceImpl implements OrderService {
     private final OrderRepository orderRepository;
 //    private final Logger logger = LoggerFactory.getLogger(OrderServiceImpl.class);
 
+    @AuditAction(action = "CREATE_ORDER")
     @Override
     public OrderResponse createOrder(CustomUserDetails userDetails, OrderRequest orderRequest) {
 
@@ -64,6 +61,7 @@ public class OrderServiceImpl implements OrderService {
         return mapToResponse(order);
     }
 
+    @AuditAction(action = "CANCEL_ORDER")
     @Override
     public OrderResponse cancelOrder(CustomUserDetails userDetails, Long orderId) {
         log.info("Cancelling order {}", orderId);
@@ -85,6 +83,7 @@ public class OrderServiceImpl implements OrderService {
 
     }
 
+    @AuditAction(action = "SHIPPED_ORDER")
     @Override
     public OrderResponse shipOrder(CustomUserDetails userDetails, Long orderId) {
 
